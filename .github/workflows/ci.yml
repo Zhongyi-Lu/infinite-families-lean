@@ -1,0 +1,44 @@
+name: Check Lean proofs
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+      - name: Check selected statements
+        run: lake env lean MainResults.lean
+      - name: Verify the axiom report
+        shell: bash
+        run: |
+          lake env lean --trust=0 Audit.lean > audit.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          source = Path('Audit.lean').read_text(encoding='utf-8')
+          expected = set(re.findall(r'^#print axioms (\S+)', source, re.M))
+          report = Path('audit.log').read_text(encoding='utf-8')
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          seen = set(re.findall(r"'([^']+)' does not depend on any axioms", report))
+          for name, deps in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", report):
+              extra = {a.strip() for a in deps.split(',') if a.strip()} - allowed
+              if extra:
+                  raise SystemExit(f'{name} uses unexpected axioms: {sorted(extra)}')
+              seen.add(name)
+          if not expected or expected != seen:
+              raise SystemExit(f'Incomplete or inconsistent audit: {sorted(expected ^ seen)}')
+          print(f'Checked {len(seen)} declarations.')
+          PY

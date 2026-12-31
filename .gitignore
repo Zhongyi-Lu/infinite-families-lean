@@ -1,0 +1,13 @@
+/.lake/
+**/__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.olean.*
+*.trace
+*.log
+*.tmp
+.env
+.env.*
+/.venv/
+/.vscode/
