@@ -28,3 +28,4 @@ import InfiniteFamilies.MinimalExample
 import InfiniteFamilies.LocalChoices
 import InfiniteFamilies.ChoicePolish
 import InfiniteFamilies.LocalChoiceClosure
+import InfiniteFamilies.SpectrumNorm

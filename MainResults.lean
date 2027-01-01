@@ -1,8 +1,8 @@
 import InfiniteFamilies
 
 /-!
-Start with joint_limits_iff and boundedLift_iff. The other entries are
-optional checks. Run `lake env lean MainResults.lean` to print the types.
+The four main results are marked below. The other entries are optional
+checks. Run `lake env lean MainResults.lean` to print the types.
 -/
 
 open InfiniteFamilies
@@ -57,6 +57,16 @@ open InfiniteFamilies
 #check localChoice_unbounded_iff
 #check LimitsCompatible.interpolate_prefix
 #check LimitsCompatible.closure_localChoices
+
+-- Main result 3. How large must new faces be at a prescribed local cost?
+#print UniformSpectrumExtension
+#print spectrumExtensionLevel
+#print spectrumExtensionBound
+#check uniformSpectrumExtension_iff
+
+-- Main result 4. What is the optimal uniform norm comparison factor?
+#print SpectrumNormBound
+#check spectrumNormBound_iff
 
 -- The constant curve 1 can be matched for any finite number of budgets,
 -- but never for all budgets by a single model with these same six data.
