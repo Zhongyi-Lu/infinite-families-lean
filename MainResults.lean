@@ -1,11 +1,21 @@
 import InfiniteFamilies
 
 /-!
-The six main results are marked below. The other entries are optional
-checks. Run `lake env lean MainResults.lean` to print the types.
+Run `lake env lean MainResults.lean` to print the types.
 -/
 
 open InfiniteFamilies
+
+-- Question 6.1. The same functional witnesses all three failures.
+#check Coordinate.StarBoundary.center_norm
+#check Coordinate.StarBoundary.distance_one
+#check Coordinate.StarBoundary.question_6_1
+#check Coordinate.StarBoundary.no_extreme_component
+#check Coordinate.StarBoundary.lambda_failure
+
+-- Question 6.2. All assertions hold for one compact family.
+#check Coordinate.LocalPrimal.counterexample
+#check Coordinate.History.embedding_bounds
 
 -- Which sizes does the infinite block star force?
 #check blockStar_spectrum_iff

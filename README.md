@@ -1,4 +1,22 @@
-# Analytic P-ideals and intersection spectra in Lean 4
+# Combinatorial Banach spaces, analytic P-ideals and intersection spectra in Lean 4
+
+## Two counterexamples for duals of combinatorial Banach spaces
+
+We use the numbering in [*The ZOO of combinatorial Banach spaces*, §6 (arXiv v1)](https://arxiv.org/html/2404.01733v1#S6). For a hereditary family $\mathcal F$ of finite sets covering $\mathbb N$, let $X_{\mathcal F}$ be the completion of real $c_{00}$ in the norm $\sup_{s\in\mathcal F}\sum_{i\in s}|x_i|$. We use the full continuous dual. Closures of families are in $2^{\mathbb N}$ and closures in the dual are in operator norm.
+
+### Question 6.1 · Closed span, closed convex hull and the $\lambda$-property
+
+Let $W$ consist of the dual functionals with coefficients in $\{-1,0,1\}$ whose support belongs to $\overline{\mathcal F}$. For [one family](InfiniteFamilies/StarChoices.lean#L32), the functional $z(x)=\frac12\sum_i x_i$ has [norm one](InfiniteFamilies/StarBoundary.lean#L18) and [distance one](InfiniteFamilies/StarBoundary.lean#L23) from the closed linear span of $W$. Thus $z$ is in the dual unit ball and [outside both the closed linear span and the closed convex hull](InfiniteFamilies/StarBoundary.lean#L30) of $W$.
+
+The same $z$ [admits no decomposition](InfiniteFamilies/StarLambda.lean#L22) $z=ae+(1-a)g$ with $0<a\le 1$, $e$ an extreme point of the dual unit ball and $g$ in that ball. Hence the [dual fails](InfiniteFamilies/StarLambda.lean#L37) the $\lambda$-property. We make no claim about the $\lambda$-property under an additional density hypothesis.
+
+At level $d\ge 1$, coordinates carry labels drawn from the $d$-subsets of a $2d$-element set. Labels may repeat. Within each level the labels of a face must share a vertex. Use the designated code for each label. For each finite linear combination from $W$, one can exclude a bounded number of vertices per level so that the combination vanishes on the chosen coordinates whose labels avoid those vertices.
+
+### Question 6.2 · A compact family whose dual is not $\ell_1$-saturated
+
+[There exists a compact hereditary cover](InfiniteFamilies/PrimalSaturation.lean#L64) for which $X_{\mathcal F}$ is $c_0$-saturated and admits a bounded linear surjection onto $\ell_2$. Its dual contains a closed subspace isomorphic to $\ell_2$ and is not $\ell_1$-saturated. For each $i$, the sizes of faces containing $i$ are bounded. The $\omega$-th Cantor–Bendixson derivative of $\mathcal F$ is $\{\varnothing\}$.
+
+The [second family](InfiniteFamilies/HistoryFaces.lean#L76) uses subsets of finite histories with size bounds determined by the levels of their members, together with all singletons. Averaging over histories gives a [two-sided estimate](InfiniteFamilies/HistoryCounterexample.lean#L14) for the embedding of $\ell_2$ into the dual.
 
 ## A negative answer to Problem 4.3 on single-weight representations
 

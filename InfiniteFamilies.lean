@@ -30,3 +30,5 @@ import InfiniteFamilies.ChoicePolish
 import InfiniteFamilies.LocalChoiceClosure
 import InfiniteFamilies.SpectrumNorm
 import InfiniteFamilies.HarmonicCrossing
+import InfiniteFamilies.StarLambda
+import InfiniteFamilies.PrimalSaturation
