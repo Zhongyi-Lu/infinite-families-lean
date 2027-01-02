@@ -6,6 +6,17 @@ Run `lake env lean MainResults.lean` to print the types.
 
 open InfiniteFamilies
 
+-- Bounded sequences over an arbitrary nontrivial real normed space with an extreme point.
+#check Coordinate.SequenceHull.worst_directions
+#check Coordinate.SequenceHull.sequence_criterion
+
+-- One space for each prescribed sequence inradius and distortion bound.
+#check Coordinate.OrderedPairs.typeV_spectrum
+#check Coordinate.SequenceHull.Profile
+#check Coordinate.OrderedPairs.Regularity
+#check Coordinate.OrderedPairs.segment_continuity
+#check Coordinate.OrderedPairs.approximate_of_gap
+
 -- Question 6.1. The same functional witnesses all three failures.
 #check Coordinate.StarBoundary.center_norm
 #check Coordinate.StarBoundary.distance_one

@@ -32,3 +32,4 @@ import InfiniteFamilies.SpectrumNorm
 import InfiniteFamilies.HarmonicCrossing
 import InfiniteFamilies.StarLambda
 import InfiniteFamilies.PrimalSaturation
+import InfiniteFamilies.PairBaire

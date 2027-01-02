@@ -1,4 +1,43 @@
-# Combinatorial Banach spaces, analytic P-ideals and intersection spectra in Lean 4
+# Extreme points, combinatorial Banach spaces, analytic P-ideals and intersection spectra in Lean 4
+
+## Extreme points of bounded sequence balls
+
+For a real normed space $X$, let $B_X$ be its closed unit ball, $E_X=\operatorname{ext} B_X$ and $H_X=\overline{\operatorname{conv}}\,E_X$ in norm. Put $Y=\ell_\infty(\mathbb N,X)$ and write $\ell_\infty$ for the scalar space.
+
+**[A copy of $\ell_\infty$ detecting the inradius](InfiniteFamilies/WorstDirections.lean#L37).** If $X\ne 0$ and $E_X\ne\varnothing$, there is an $\alpha\in[0,1]$ such that, for all $\rho\ge 0$,
+
+$$
+\rho B_Y\subseteq H_Y \quad\Longleftrightarrow\quad \rho\le\alpha.
+$$
+
+One can choose a linear isometry $T\colon \ell_\infty\to Y$ and a norm-one linear map $Q\colon Y\to\ell_\infty$ with $QT=I$ and $Q(H_Y)=\alpha B_{\ell_\infty}$. For every $a\in\ell_\infty$,
+
+$$
+\min_{y\in H_Y}\lVert Ta-y\rVert=\max\{0,\lVert a\rVert-\alpha\}.
+$$
+
+**[Prescribing the inradius near $c_0$](InfiniteFamilies/PairTypeV.lean#L13).** For every $\alpha\in[0,1]$ and $\eta>0$ there is a separable real Banach space $X$ with the [inradius and maps above](InfiniteFamilies/SequenceProfile.lean#L14), and an isomorphism $A\colon X\to c_0$ with $\lVert A\rVert\lVert A^{-1}\rVert<1+\eta$. The same $X$ satisfies all of the following.
+
+- $H_X=B_X$ and $E_X$ is [countably infinite, weakly closed and weakly discrete](InfiniteFamilies/PairJoint.lean#L54).
+- $X$ is [polyhedral](InfiniteFamilies/PairPolytopes.lean#L55) and satisfies [property (V)](InfiniteFamilies/PairGap.lean#L16). For each unit vector $x$ there is an $r_x<1$ such that $f(x)\le r_x$ for every $f\in E_{X^*}$ with $f(x)\ne 1$.
+
+In particular, at $\alpha=0$ the extreme points generate the ball of $X$ by closed convex hull, yet $H_Y$ contains no centered ball of positive radius.
+
+**[Extreme point coefficients in the same space](InfiniteFamilies/PairJoint.lean#L48).** For $x\in B_X$ let $\lambda(x)$ be the [supremum](InfiniteFamilies/PairCoefficient.lean#L16) of the set consisting of $0$ and all weights $s\in[0,1]$ with $\lVert x-se\rVert\le 1-s$ for some $e\in E_X$. The restriction of $\lambda$ to the unit sphere is continuous. If $\lambda(x)>1/2$, the supremum is attained. Yet [arbitrarily close to the origin](InfiniteFamilies/PairHalfSpectrum.lean#L40) there are points with $\lambda(x)=1/2$ for which this weight is unattainable.
+
+There is a [segment](InfiniteFamilies/PairSegmentSpectrum.lean#L11) $x_t=te+(1-t)v$ on the sphere, with $e\in E_X$, such that for $0\le t\le 1$,
+
+$$
+\lambda(x_t)=t,\qquad \lim_{r\uparrow 1}\lambda(rx_t)=\max\{t,(1-t)/2\}.
+$$
+
+For example, at $t=1/4$ the radial limit is $3/8$. Thus continuity on the sphere can coexist with discontinuity relative to the ball.
+
+**Idea.** For $\rho B_Y\subseteq H_Y$, the [key condition](InfiniteFamilies/SequenceDepth.lean#L47) is that for each $\varepsilon>0$ a single $n$ works for all $x\in\rho B_X$, approximating each within $\varepsilon$ by an average of $2^n$ points of $E_X$. Repeating obstructions to uniform approximation gives the isometry. To prescribe the radius, use finite blocks with [color quotas](InfiniteFamilies/ColorPacking.lean#L51) and a [norm coupling ordered pairs of blocks](InfiniteFamilies/PairNorm.lean#L11).
+
+**[A sufficient condition for Baire class one](InfiniteFamilies/PairBaire.lean#L52).** In any real normed space $V$, let $D$ be a nonempty family of linear functionals with $\sup_{f\in D}f(x)=\lVert x\rVert$ for every $x$. At each $e\in E_V$ assume that the values $f(e)<1$ for $f\in D$ have a common upper bound strictly below one, which may depend on $e$. Then on $B_V$ the same coefficient $\lambda$ is the pointwise limit of a nondecreasing sequence of functions $F_n$ with Lipschitz constants at most $n$.
+
+See [Argyros on the full-ball case](https://mathoverflow.net/questions/484886/unit-ball-as-norm-closure-of-the-convex-hull-of-extreme-points-in-ell-inftyx), [De Bernardi, Lemma 2.11 and Corollary 6.5](https://arxiv.org/pdf/2303.10023) and [Aron and Lohman, §4, Question 4](https://msp.org/pjm/1987/127-2/pjm-v127-n2-p01-s.pdf#page=24). The Baire class result uses the stated gap hypothesis.
 
 ## Two counterexamples for duals of combinatorial Banach spaces
 
