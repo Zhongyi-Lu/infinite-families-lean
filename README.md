@@ -2,9 +2,9 @@
 
 ## Extreme points of bounded sequence balls
 
-For a real normed space $X$, let $B_X$ be its closed unit ball, $E_X=\operatorname{ext} B_X$ and $H_X=\overline{\operatorname{conv}}\,E_X$ in norm. Put $Y=\ell_\infty(\mathbb N,X)$ and write $\ell_\infty$ for the scalar space.
+For a real normed space $X$, let $B_X$ be its closed unit ball and $E_X$ the set of extreme points of $B_X$. Write $H_X$ for the norm-closed convex hull of $E_X$. Put $Y=\ell_\infty(\mathbb N,X)$ and write $\ell_\infty$ for the scalar space.
 
-**[A copy of $\ell_\infty$ detecting the inradius](InfiniteFamilies/WorstDirections.lean#L37).** If $X\ne 0$ and $E_X\ne\varnothing$, there is an $\alpha\in[0,1]$ such that, for all $\rho\ge 0$,
+**[A copy of ℓ∞ detecting the inradius](InfiniteFamilies/WorstDirections.lean#L37).** If $X\ne 0$ and $E_X\ne\varnothing$, there is an $\alpha\in[0,1]$ such that, for all $\rho\ge 0$,
 
 $$
 \rho B_Y\subseteq H_Y \quad\Longleftrightarrow\quad \rho\le\alpha.
@@ -16,7 +16,7 @@ $$
 \min_{y\in H_Y}\lVert Ta-y\rVert=\max\{0,\lVert a\rVert-\alpha\}.
 $$
 
-**[Prescribing the inradius near $c_0$](InfiniteFamilies/PairTypeV.lean#L13).** For every $\alpha\in[0,1]$ and $\eta>0$ there is a separable real Banach space $X$ with the [inradius and maps above](InfiniteFamilies/SequenceProfile.lean#L14), and an isomorphism $A\colon X\to c_0$ with $\lVert A\rVert\lVert A^{-1}\rVert<1+\eta$. The same $X$ satisfies all of the following.
+**[Prescribing the inradius near c₀](InfiniteFamilies/PairTypeV.lean#L13).** For every $\alpha\in[0,1]$ and $\eta>0$ there is a separable real Banach space $X$ with the [inradius and maps above](InfiniteFamilies/SequenceProfile.lean#L14), and an isomorphism $A\colon X\to c_0$ with $\lVert A\rVert\lVert A^{-1}\rVert<1+\eta$. The same $X$ satisfies all of the following.
 
 - $H_X=B_X$ and $E_X$ is [countably infinite, weakly closed and weakly discrete](InfiniteFamilies/PairJoint.lean#L54).
 - $X$ is [polyhedral](InfiniteFamilies/PairPolytopes.lean#L55) and satisfies [property (V)](InfiniteFamilies/PairGap.lean#L16). For each unit vector $x$ there is an $r_x<1$ such that $f(x)\le r_x$ for every $f\in E_{X^*}$ with $f(x)\ne 1$.
