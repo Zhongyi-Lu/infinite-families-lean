@@ -1,4 +1,44 @@
-# Intersection spectra of almost disjoint families in Lean 4
+# Analytic P-ideals and intersection spectra in Lean 4
+
+## A negative answer to Problem 4.3 on single-weight representations
+
+Borodulin-Nadzieja and Farkas ask in [*Analytic P-ideals and Banach spaces*, Problem 4.3](https://arxiv.org/pdf/1905.13484v1#page=9) whether every nonpathological analytic P-ideal has a [single-weight representation](InfiniteFamilies/SingleWeightFailure.lean#L20). Such a representation uses a cover $\mathcal F$ of $\mathbb N$ by finite sets and one sequence of positive real weights $\tau_i$. For every $A\subseteq\mathbb N$ it requires
+
+$$
+A\in I \iff \lim_{N\to\infty}\sup_{t\in\mathcal F}
+\sum_{\substack{i\in A\cap t\\ i\ge N}}\tau_i=0.
+$$
+
+The supremum may be infinite.
+
+**[Counterexample](InfiniteFamilies/HarmonicCrossing.lean#L53) · `harmonic_counterexample`**
+
+Let $Z$ be the ideal of sets of natural density zero and $J_w=\{A\mid \sum_{i\in A}w_i<\infty\}$. Set $w_0=1$ and
+
+$$
+w_i=\frac{1}{2^j(j+1)}\qquad (2^j\le i<2^{j+1},\ j\ge0).
+$$
+
+Then $Z\cap J_w$ is a [nonpathological](InfiniteFamilies/MeasureExhaustion.lean#L17) [analytic P-ideal](InfiniteFamilies/ExhaustiveIdeal.lean#L16) with **no such representation**. Each dyadic block has total weight $1/(j+1)$. These totals tend to zero but their sum diverges.
+
+[Lean statement of the negative answer](InfiniteFamilies/HarmonicCrossing.lean#L67) · `problem_4_3`
+
+## Density zero and copies of $c_0$
+
+For a hereditary cover $\mathcal G$ of $\mathbb N$ by finite sets, complete the finitely supported real sequences in the norm $\sup_{t\in\mathcal G}\sum_{i\in t}|x_i|$. Write $\mathcal H(\mathcal G,\neg c_0)$ for the sets $A$ whose closed coordinate span contains no isomorphic copy of $c_0$.
+
+**[Classification](InfiniteFamilies/MonotoneIntersection.lean#L78) · `crossing_iff_lower_bound`**
+
+For every nonnegative nonincreasing $w$ with $\sum_i w_i=\infty$,
+
+$$
+Z\cap J_w=\mathcal H(\mathcal G,\neg c_0)\ \text{for some }\mathcal G
+\iff \exists c>0\;\exists N\;\forall n\ge N,\quad n w_n\ge c.
+$$
+
+**Proof idea.** A single-weight representation [yields](InfiniteFamilies/SingleWeightFailure.lean#L40) a coordinate representation, possibly with a different cover. For $Z\cap J_w$, compactness and uniform estimates on finite sets then force the lower bound. Our example violates it at $n=2^j$. This treats a special case of [Question 6.8 in *The ZOO of combinatorial Banach spaces*](https://arxiv.org/html/2404.01733v1).
+
+## Intersection spectra of almost disjoint families
 
 Which intersection sizes and recognition costs can occur together?
 
@@ -11,7 +51,7 @@ Both costs take the worst case over deletions of at most $r$ items.
 - **Local cost** $v_K(r)$ — delete indices, then minimize the size of a finite nonface disjoint from the deletion.
 - **Global cost** $w(r)$ — delete labels anywhere, then minimize the longest conjunction in a finite positive DNF recognizing the cylinder. The formula may depend on the deletion.
 
-## Two results
+### Joint realization and local interpolation
 
 **[Joint realization](InfiniteFamilies/JointLimits.lean#L173) · `joint_limits_iff`**
 
@@ -32,7 +72,7 @@ Fix a realizable pair $(S,K)$ and a nondecreasing $u\ge v_K$. Can we [extend](In
 
 **Yes if and only if** $u$ is bounded or eventually agrees with $v_K$. The model may change.
 
-## Changing the spectrum
+### Changing the spectrum
 
 Fix an infinite target spectrum $S\subseteq\mathbb N$ and $d\in\mathbb N$. Let $K$ range over nonempty compact hereditary families of finite subsets of $\mathbb N$. Take the closure in Cantor space of the maximal faces of $K$ of size **strictly greater** than $d$. Require every support in this closure to have size in $S$.
 

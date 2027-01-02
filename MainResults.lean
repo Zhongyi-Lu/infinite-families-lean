@@ -1,7 +1,7 @@
 import InfiniteFamilies
 
 /-!
-The four main results are marked below. The other entries are optional
+The six main results are marked below. The other entries are optional
 checks. Run `lake env lean MainResults.lean` to print the types.
 -/
 
@@ -67,6 +67,19 @@ open InfiniteFamilies
 -- Main result 4. What is the optimal uniform norm comparison factor?
 #print SpectrumNormBound
 #check spectrumNormBound_iff
+
+-- Main result 5. A single weight on a cover of finite sets need not suffice.
+#print Coordinate.AnalyticPIdeal
+#print Coordinate.NonpathologicalP
+#print Coordinate.Packets.SingleWeight
+#print Coordinate.Crossing.harmonicBlock
+#check Coordinate.Crossing.harmonic_counterexample
+#check Coordinate.problem_4_3
+
+-- Main result 6. When does the intersection have a coordinate representation?
+#print Coordinate.ByNoCopy
+#check Coordinate.Crossing.crossing_iff_lower_bound
+#check Coordinate.Packets.SingleWeight.represent
 
 -- The constant curve 1 can be matched for any finite number of budgets,
 -- but never for all budgets by a single model with these same six data.
